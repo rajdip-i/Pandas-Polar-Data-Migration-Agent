@@ -1,0 +1,41 @@
+{
+  "_comment": "How the shadow test compares each step. keys = the columns that identify a row; compare = full (row by row) or fingerprint (counts, sums and null counts per column, for very large outputs). Tolerances apply to numeric columns: |pandas - polars| <= atol + rtol * |pandas|.",
+  "defaults": { "rtol": 1e-9, "atol": 1e-6, "sample_rows": 5 },
+  "steps": {
+    "clean_orders": {
+      "title": "Cleaned orders",
+      "keys": ["order_id"],
+      "compare": "fingerprint"
+    },
+    "city_daily": {
+      "title": "City x day: orders, revenue, basket, p90 delivery",
+      "keys": ["city", "order_date"],
+      "compare": "full"
+    },
+    "store_scorecard": {
+      "title": "Dark store scorecard: revenue, rank, share of city",
+      "keys": ["city", "store_id"],
+      "compare": "full"
+    },
+    "weekday_hour": {
+      "title": "Weekday x hour heatmap",
+      "keys": ["weekday", "hour"],
+      "compare": "full"
+    },
+    "sla_by_city": {
+      "title": "20-minute SLA misses per city",
+      "keys": ["city"],
+      "compare": "full"
+    },
+    "active_customers": {
+      "title": "Monthly active and repeat customers",
+      "keys": ["city", "month"],
+      "compare": "full"
+    },
+    "revenue_trend": {
+      "title": "Daily revenue with 7-day average",
+      "keys": ["city", "order_date"],
+      "compare": "full"
+    }
+  }
+}
